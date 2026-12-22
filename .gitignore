@@ -1,0 +1,64 @@
+# ================= ROS 2 / colcon 编译产物 =================
+build/
+install/
+log/
+install_isolated/
+build_isolated/
+devel/
+.colcon_install_layout
+
+# ================= CMake / C++ 编译中间文件 =================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+
+# ================= Python / ROS 2 Python 包产物 =================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ================= micro-ROS / PlatformIO / ESP32 =================
+.pio/
+.pioenvs/
+.piolibdeps/
+.cache/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+libmicroros/
+*.bin
+*.elf
+*.hex
+*.map
+
+# ================= 运行日志 / 录制数据 =================
+*.log
+core
+core.*
+*.bag
+*.db3
+*.mcap
+*.sqlite3
+
+# ================= 系统 / 编辑器临时文件 =================
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

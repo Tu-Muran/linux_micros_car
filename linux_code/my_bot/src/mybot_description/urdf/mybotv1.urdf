@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<robot name="mybot">
+
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0.0 0.0 0.04434" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <!-- base_link -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <!-- 原来长边沿 Y，现在车头朝 +X，长边沿 X -->
+                <box size="0.234 0.136 0.02368"/>
+            </geometry>
+            <material name="blue">
+                <color rgba="0.1 0.1 1.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- laser_pole -->
+    <link name="laser_pole">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.005" length="0.07"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="laser_pole_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="laser_pole"/>
+        <!-- 原 xyz="0.0 -0.038 0.04684" 整体旋转后：x'=y=-0.038，y'=-x=0 -->
+        <origin xyz="-0.038 0.0 0.04684" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <!-- laser -->
+    <link name="laser">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.026" length="0.036"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="laser_joint" type="fixed">
+        <parent link="laser_pole"/>
+        <child link="laser"/>
+        <origin xyz="0.0 0.0 0.053" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <!-- left wheel -->
+    <link name="left_wheel_link">
+        <visual>
+            <!-- 圆柱默认轴沿 Z，绕 X 转 90° 后轮轴沿 Y -->
+            <origin xyz="0 0 0" rpy="1.57079 0 0"/>
+            <geometry>
+                <cylinder length="0.027" radius="0.0325"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_wheel_link"/>
+        <!-- 原 left: x=-0.0815, y=0.076 -> 新 x'=0.076, y'=0.0815 -->
+        <!-- z 改为 0，使轮半径 0.0325 与 base_link 高度 0.0325 对齐，轮子着地 -->
+        <origin xyz="0.076 0.0815 -0.01184" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!-- right wheel -->
+    <link name="right_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.57079 0 0"/>
+            <geometry>
+                <cylinder length="0.027" radius="0.0325"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_wheel_link"/>
+        <!-- 原 right: x=0.0815, y=0.076 -> 新 x'=0.076, y'=-0.0815 -->
+        <origin xyz="0.076 -0.0815 -0.01184" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!-- right wheel -->
+    <link name="caster_link_left">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.57079 0 0"/>
+            <geometry>
+                <sphere radius="0.016"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <joint name="caster_joint_left" type="fixed">
+        <parent link="base_link" />
+        <child link="caster_link_left" />
+        <origin xyz="-0.082 -0.033  -0.02834" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+
+    <!-- right wheel -->
+    <link name="caster_link_right">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.57079 0 0"/>
+            <geometry>
+                <sphere radius="0.016"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <joint name="caster_joint_right" type="fixed">
+        <parent link="base_link" />
+        <child link="caster_link_right" />
+        <origin xyz="-0.082 0.033 -0.02834" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+</robot>
