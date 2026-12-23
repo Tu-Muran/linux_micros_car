@@ -57,9 +57,9 @@ add_tab() {
 
 # ================= 五个任务 ====================
 
-# 1. micro-ROS Agent
+# # 1. micro-ROS Agent
 # add_tab "1-microROS-Agent" \
-#     "ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888"
+#      "ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888"
 
 # 2. LiDAR TCP —— 关键改动：通过环境变量传入密码，用 sudo -S 读取
 add_tab "2-LiDAR-TCP" \
@@ -76,5 +76,9 @@ add_tab "4-Robot-Bringup" \
 # 5. RViz2
 add_tab "5-RViz2" \
     "rviz2"
+
+# 6. SLAM Toolbox
+add_tab "6-SLAM-Toolbox" \
+    "ros2 launch slam_toolbox online_async_launch.py"
 
 echo "[INFO] 五个任务已提交启动"
