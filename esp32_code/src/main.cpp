@@ -53,7 +53,7 @@ nav_msgs__msg__Odometry odom_msg;
 char wifi_ssid[] = "yywifiyy";
 char wifi_password[] = "66666666";
 
-const char *host_ip = "10.55.30.206";
+const char *host_ip = "10.184.213.206";
 
 const uint16_t agent_port = 8888;
 const uint16_t host_port = 8080;

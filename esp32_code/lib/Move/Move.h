@@ -21,7 +21,7 @@ class Move
 public:
     // ---- 运动学标定参数（与 Kinematics 共用，保证 /odom 与 /cmd_vel 自洽）----
     static constexpr float MM_PER_TICK = 0.1208f;   // 编码器每 tick 行进距离 (mm)
-    static constexpr float WHEEL_TRACK_MM = 184.0f; // 两轮中心距 (mm)
+    static constexpr float WHEEL_TRACK_MM = 172.0f; // 两轮中心距 (mm)
 
     Move() = default;
 

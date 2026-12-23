@@ -81,7 +81,7 @@
         <child link="left_wheel_link"/>
         <!-- 原 left: x=-0.0815, y=0.076 -> 新 x'=0.076, y'=0.0815 -->
         <!-- z 改为 0，使轮半径 0.0325 与 base_link 高度 0.0325 对齐，轮子着地 -->
-        <origin xyz="0.076 0.0815 -0.01184" rpy="0.0 0.0 0.0"/>
+        <origin xyz="0.076 0.0860 -0.01184" rpy="0.0 0.0 0.0"/>
         <axis xyz="0 1 0"/>
     </joint>
 
@@ -102,7 +102,7 @@
         <parent link="base_link"/>
         <child link="right_wheel_link"/>
         <!-- 原 right: x=0.0815, y=0.076 -> 新 x'=0.076, y'=-0.0815 -->
-        <origin xyz="0.076 -0.0815 -0.01184" rpy="0.0 0.0 0.0"/>
+        <origin xyz="0.076 -0.0860 -0.01184" rpy="0.0 0.0 0.0"/>
         <axis xyz="0 1 0"/>
     </joint>
 
