@@ -1,0 +1,14 @@
+# - Config file for the mybot_navigation2 package
+# It defines the following variables
+#  mybot_navigation2_INCLUDE_DIRS - include directories for FooBar
+#  mybot_navigation2_LIBRARIES    - libraries to link against
+#  mybot_navigation2_EXECUTABLE   - the bar executable
+
+set(mybot_navigation2_INCLUDE_DIRS "@CONF_INCLUDE_DIRS@")
+
+# Our library dependencies (contains definitions for IMPORTED targets)
+include("${mybot_navigation2_DIR}/export_mybot_navigation2.cmake")
+
+# These are IMPORTED targets created by mybot_navigation2Targets.cmake
+
+

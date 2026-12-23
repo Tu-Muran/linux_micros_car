@@ -1,4 +1,3 @@
-
 #include <Arduino.h>
 #include <math.h>
 #include <string.h>
@@ -91,7 +90,7 @@ static void set_ros_string(StringT &str, const char *value)
 static void init_odom_msg()
 {
   set_ros_string(odom_msg.header.frame_id, "odom");
-  set_ros_string(odom_msg.child_frame_id, "base_link");
+  set_ros_string(odom_msg.child_frame_id, "base_footprint");
 
   odom_msg.pose.covariance[0] = 0.01;
   odom_msg.pose.covariance[7] = 0.01;
